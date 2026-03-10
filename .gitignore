@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.agents/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Lock files from skill installer
+skills-lock.json
+
+# Runtime data
+*.log
