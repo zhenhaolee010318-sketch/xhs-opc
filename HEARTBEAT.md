@@ -13,7 +13,9 @@ _定义 Agent 在不同时段的自主任务。OpenClaw 通过心跳机制定期
 
 ### 午间（12:00-13:00）— 热点监控
 
-- 使用 `/xiaohongshu-digest` 抓取今日热点内容
+- 使用 `xhs-trending.mjs --trending` 搜索小红书今日热门趋势
+- 使用 `xhs-trending.mjs "美食"` / `"旅游"` / `"美妆"` / `"AI"` 搜索各赛道热帖
+- 使用 `/xiaohongshu-digest` 抓取科技热点内容
 - 评估是否有可借势的热点话题
 - 如有高相关度热点，生成借势内容方案（存入选题灵感库）
 

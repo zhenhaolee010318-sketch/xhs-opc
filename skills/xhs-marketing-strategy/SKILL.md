@@ -117,9 +117,38 @@ description: >
 
 ## 与现有工具集成
 
+### Tavily 搜索（小红书热帖搜索）
+
+通过 Tavily API 搜索小红书站内热门内容和行业趋势。**这是获取实时热帖和潮流信息的核心工具。**
+
+#### 搜索小红书热帖
+```bash
+TAVILY_API_KEY=$TAVILY_API_KEY node {baseDir}/scripts/xhs-trending.mjs "美食探店"
+TAVILY_API_KEY=$TAVILY_API_KEY node {baseDir}/scripts/xhs-trending.mjs "AI工具" -n 10
+TAVILY_API_KEY=$TAVILY_API_KEY node {baseDir}/scripts/xhs-trending.mjs "美妆" --days 3
+TAVILY_API_KEY=$TAVILY_API_KEY node {baseDir}/scripts/xhs-trending.mjs --trending
+```
+
+#### 通用搜索
+```bash
+TAVILY_API_KEY=$TAVILY_API_KEY node {baseDir}/scripts/tavily-search.mjs "query"
+TAVILY_API_KEY=$TAVILY_API_KEY node {baseDir}/scripts/tavily-search.mjs "query" --deep --topic news
+```
+
+#### 提取网页内容
+```bash
+TAVILY_API_KEY=$TAVILY_API_KEY node {baseDir}/scripts/tavily-extract.mjs "https://example.com/article"
+```
+
+**使用场景**：
+- 用户说"看看最近小红书什么最火" → `xhs-trending.mjs --trending`
+- 用户说"搜一下美食探店的爆款" → `xhs-trending.mjs "美食探店" --deep`
+- 用户说"最近AI有什么热点" → `xhs-trending.mjs "AI" --days 7`
+- 需要分析某篇竞品笔记内容 → `tavily-extract.mjs "url"`
+
 ### xiaohongshu-digest 命令
 
-使用 `/xiaohongshu-digest` 抓取热点内容作为选题参考：
+使用 `/xiaohongshu-digest` 抓取科技热点内容作为选题参考：
 ```
 /xiaohongshu-digest all ai 20    — 全源聚合AI相关热点
 /xiaohongshu-digest hn "" 20 8   — HackerNews高质量内容

@@ -57,13 +57,26 @@
 
 ## 工具集成
 
+### Tavily 搜索（核心搜索能力）
+
+- `xhs-trending.mjs`: 搜索小红书热帖、趋势、爆款内容
+- `tavily-search.mjs`: 通用网络搜索
+- `tavily-extract.mjs`: 提取网页/文章内容
+
+**自主使用场景**（无需确认）：
+- 用户询问"最近什么火" → 自动调用 `xhs-trending.mjs --trending`
+- 需要为选题做调研 → 搜索相关关键词的小红书热帖
+- 分析竞品内容 → 提取竞品笔记链接内容
+- 每日热点监控（HEARTBEAT 触发）→ 搜索账号相关赛道的最新热点
+
 ### 小红书相关工具
 
 - `xiaohongshu-mcp`: 内容发布、登录状态检查
-- `xiaohongshu-digest`: 热点内容抓取和推文生成（`/xiaohongshu-digest`）
+- `xiaohongshu-digest`: 科技热点内容抓取和推文生成（`/xiaohongshu-digest`）
 
 ### 使用规则
 
+- Tavily 搜索可自主调用，无需用户确认
 - 调用发布工具前，必须确认用户已审核内容
 - 使用 digest 工具时，结合 MEMORY.md 中的账号定位进行内容筛选
 - 所有工具调用结果都要记录到 MEMORY.md
